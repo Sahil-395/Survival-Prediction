@@ -1,97 +1,145 @@
-# Heart Failure Survival Prediction System
+# ❤️ Heart Failure Survival Prediction System
 
-**Project Developer:** Sahil  
-**Roll Number:** 16
+An educational Machine Learning project that analyzes clinical records and predicts the model-estimated probability of a recorded death event outcome using historical heart failure data.
 
-## Project overview
+## 📌 Project Overview
 
-This is an academic machine-learning project that uses the UCI Heart Failure Clinical Records dataset to classify the recorded `DEATH_EVENT` outcome. The notebook explores the data, performs basic cleaning and EDA, trains three classification models, compares their results, and saves the selected model. A simple Streamlit application accepts the same 11 baseline clinical features and displays one result: the model-estimated chance of no death event during the dataset follow-up, shown out of 100.
+The Heart Failure Survival Prediction System is a Machine Learning application built using Python and Streamlit.
 
-> **Important:** This is an educational demonstration, not a medical diagnosis or clinically validated prediction system. It does not estimate a person's lifespan or guarantee a real-world outcome. It must not be used for healthcare or treatment decisions.
+It uses the UCI Heart Failure Clinical Records dataset to train and evaluate multiple classification models.
 
-## Dataset
+The project includes data exploration, preprocessing, model training, performance evaluation, and an interactive web application.
 
-- Dataset: Heart Failure Clinical Records
-- Source: [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records)
-- File: `data/heart_failure_clinical_records_dataset.csv`
-- Records: 299
-- Target: `DEATH_EVENT` (0 = no death event recorded during follow-up; 1 = death event recorded during follow-up)
-- Original columns: 13
+## ✨ Key Features
 
-The `time` column represents the follow-up period and is excluded from model training and app inputs to avoid using follow-up information as a baseline predictor. The app converts the model probability for class 0 into a simple score out of 100; this is a model estimate from historical records, not a real or time-specific personal survival probability. The model uses 11 baseline features: `age`, `anaemia`, `creatinine_phosphokinase`, `diabetes`, `ejection_fraction`, `high_blood_pressure`, `platelets`, `serum_creatinine`, `serum_sodium`, `sex`, and `smoking`.
+- Exploratory Data Analysis (EDA)
+- Data preprocessing and cleaning
+- Multiple Machine Learning classification models
+- Model comparison using evaluation metrics
+- Automatic best-model selection
+- Interactive Streamlit application
+- Prediction score visualization
 
-Dataset attribution: Davide Chicco and Giuseppe Jurman, *Machine learning can predict the survival of patients with heart failure from serum creatinine and ejection fraction alone*, BMC Medical Informatics and Decision Making (2020), dataset hosted by the UCI Machine Learning Repository. See the UCI page for the dataset licence and citation details.
+## 🛠️ Technologies Used
 
-## Machine-learning models
+- Python
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
+- Scikit-learn
+- Streamlit
+- Joblib
+- Jupyter Notebook
+
+## 📊 Dataset Information
+
+**Dataset:** Heart Failure Clinical Records
+
+**Source:** UCI Machine Learning Repository
+
+- Total Records: 299
+- Original Features: 13
+- Target Variable: DEATH_EVENT
+- Model Input Features: 11
+
+The `time` column is excluded from model training because it represents the follow-up period.
+
+## 🤖 Machine Learning Models
+
+Three classification algorithms are evaluated:
 
 1. Random Forest Classifier
-2. Logistic Regression (with StandardScaler in a pipeline)
+2. Logistic Regression
 3. Decision Tree Classifier
 
-Models are compared using stratified cross-validation on the training data and test-set Accuracy, Precision, Recall, F1-score, and ROC-AUC. The best model is selected automatically using the highest mean cross-validation F1-score for class 1. Actual scores are generated when the notebook is run; they are not hardcoded in this README.
+Model evaluation includes:
 
-## Project structure
+- Accuracy
+- Precision
+- Recall
+- F1-Score
+- ROC-AUC
+
+The selected model is based on mean cross-validation F1-score for class 1.
+
+## 📁 Project Structure
 
 ```text
-survival_prediction/
+Survival-Prediction/
+│
 ├── data/
 │   └── heart_failure_clinical_records_dataset.csv
-├── survival_prediction.ipynb
+│
 ├── app.py
 ├── best_model.joblib
 ├── requirements.txt
+├── survival_prediction.ipynb
 └── README.md
 ```
 
-## Installation
+## ⚙️ Installation Guide
 
-Use a compatible Python environment (Python 3.11 or newer is recommended). Open a terminal in the `survival_prediction` project folder and run:
+### Step 1: Clone Repository
+
+```bash
+git clone https://github.com/Sahil-395/Survival-Prediction.git
+```
+
+### Step 2: Open Project Folder
+
+```bash
+cd Survival-Prediction
+```
+
+### Step 3: Create Virtual Environment
 
 ```bash
 python -m venv .venv
 ```
 
-Activate the environment:
+### Step 4: Activate Environment
 
-**Windows PowerShell:**
-
-```powershell
-.venv\Scripts\Activate.ps1
-```
-
-**Windows Command Prompt:**
-
-```bat
-.venv\Scripts\activate.bat
-```
-
-Install dependencies:
+Windows:
 
 ```bash
-python -m pip install --upgrade pip
+.venv\Scripts\activate
+```
+
+### Step 5: Install Dependencies
+
+```bash
 pip install -r requirements.txt
 ```
 
-The `scikit-learn` version is pinned because loading a joblib model across different scikit-learn versions is not officially supported. If you change the scikit-learn version, rerun the notebook to regenerate `best_model.joblib` in that environment.
+## 🚀 Run the Project
 
-## Run the Jupyter Notebook
+### Run Jupyter Notebook
 
 ```bash
 jupyter notebook
 ```
 
-Open `survival_prediction.ipynb` and run all cells from top to bottom. This trains and evaluates the models and regenerates `best_model.joblib`.
+Open `survival_prediction.ipynb` and execute all cells to train and evaluate the models.
 
-## Run the Streamlit application
-
-After successfully running the notebook, start the app from the same project folder:
+### Run Streamlit Application
 
 ```bash
 streamlit run app.py
 ```
 
-The browser should open the local Streamlit application. If `best_model.joblib` is missing, run the notebook first.
+The application will open in your browser.
 
-## Developer
+## ⚠️ Important Medical Disclaimer
 
-**Sahil — Roll No. 16**
+This project is developed strictly for educational and academic purposes.
+
+It is not a medical diagnosis tool or a clinically validated prediction system. Its outputs must not be used for healthcare or treatment decisions.
+
+The displayed score represents a model estimate based on historical records, not an individual's actual survival probability.
+
+## 👨‍💻 Developer
+
+**Sahil Kumar**
+
+GitHub: https://github.com/Sahil-395
